@@ -1252,3 +1252,39 @@ footer.site small {
   font-size: 12px;
   font-weight: 500;
 }
+
+/* ---------- Install command ---------- */
+
+.install-cmd {
+  position: relative;
+  margin: 10px 0 14px;
+}
+
+.install-cmd pre {
+  margin: 0;
+  padding-right: 84px;
+  white-space: pre;
+}
+
+.install-cmd .copy-btn {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.install-cmd .copy-btn:hover {
+  border-color: var(--color-accent);
+}
+
+#install {
+  scroll-margin-top: 96px;
+}

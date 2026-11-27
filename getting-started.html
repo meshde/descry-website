@@ -27,14 +27,14 @@
         <nav class="primary">
           <a href="features.html">Features</a>
           <a href="getting-started.html" class="active">Getting started</a>
-          <a href="https://github.com/meshde/descry-releases/releases/latest">Download</a>
+          <a href="getting-started.html#install">Download</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px">
           <a
             class="btn btn-ghost"
             href="https://github.com/meshde/descry-releases/issues/new"
           >Report an issue</a>
-          <a class="btn btn-accent" href="https://github.com/meshde/descry-releases/releases/latest">Download</a>
+          <a class="btn btn-accent" href="getting-started.html#install">Download</a>
         </div>
       </div>
     </header>
@@ -59,15 +59,20 @@
             <h2 style="font-size: 20px">1. Install Descry</h2>
           </div>
           <div class="steps">
-            <div class="step">
+            <div class="step" id="install">
               <div class="num">1</div>
               <div>
-                <h3>Download the app</h3>
+                <h3>Install the app</h3>
+                <p>Run this in Terminal:</p>
+                <div class="install-cmd">
+                  <pre><code>curl -fsSL https://descry-website.pages.dev/install.sh | sh</code></pre>
+                  <button type="button" class="copy-btn">Copy</button>
+                </div>
                 <p>
-                  Grab the latest build from the
-                  <a href="https://github.com/meshde/descry-releases/releases/latest">releases page</a>.
-                  Descry is a macOS desktop app (Apple Silicon only, for now)
-                  and updates itself in place after that.
+                  It installs the latest release into your Applications folder
+                  and opens it. Descry is a macOS desktop app (Apple Silicon
+                  only, for now) and updates itself in place after that. You
+                  can <a href="https://github.com/meshde/descry-website/blob/main/install.sh">read the script on GitHub</a> before running it.
                 </p>
               </div>
             </div>
@@ -144,7 +149,7 @@
           <div class="cta-band">
             <h2>Ready when you are</h2>
             <p>Download Descry and point it at the next change being shipped.</p>
-            <a class="btn btn-accent" href="https://github.com/meshde/descry-releases/releases/latest">Download Descry</a>
+            <a class="btn btn-accent" href="getting-started.html#install">Download Descry</a>
           </div>
         </div>
       </section>
@@ -159,11 +164,26 @@
         <div class="links">
           <a href="features.html">Features</a>
           <a href="getting-started.html">Getting started</a>
-          <a href="https://github.com/meshde/descry-releases/releases/latest">Download</a>
+          <a href="getting-started.html#install">Download</a>
           <a href="https://github.com/meshde/descry-releases/issues/new">Report an issue</a>
         </div>
         <small>&copy; 2026 Descry</small>
       </div>
     </footer>
+    <script>
+      document.querySelectorAll(".install-cmd").forEach((box) => {
+        const btn = box.querySelector(".copy-btn");
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(box.querySelector("code").textContent);
+            btn.textContent = "Copied";
+          } catch {
+            btn.textContent = "Press Cmd+C";
+            getSelection().selectAllChildren(box.querySelector("code"));
+          }
+          setTimeout(() => (btn.textContent = "Copy"), 1500);
+        });
+      });
+    </script>
   </body>
 </html>
