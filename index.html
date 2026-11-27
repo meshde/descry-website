@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Descry — code review that follows the logic, not the file list</title>
+    <title>Descry — understand what your team is shipping</title>
     <meta
       name="description"
-      content="Descry turns a diff into a navigable, flow-based walkthrough, with chain diagrams and an AI chat grounded in your actual code."
+      content="AI ships code faster than teams can understand it. Descry shows you how every change fits together, whether your agent wrote it or a teammate's PR did."
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="assets/styles.css" />
@@ -43,12 +43,12 @@
       <section class="hero no-border">
         <div class="wrap">
           <span class="eyebrow">Desktop app · macOS</span>
-          <h1>Code review that follows<br />the logic, not the file list</h1>
+          <h1>Take back control of your code<br />from the machines</h1>
           <p class="lead">
-            Descry turns any diff or pull request into a guided walkthrough —
-            changes grouped into named flows, ordered by how the code actually
-            calls into itself, with an AI chat that answers questions about the
-            change in front of you.
+            AI ships code at lightning speed. Understanding still moves at human
+            speed. Descry pulls out the core of every change and groups it with
+            the code it touches, so you see each piece in context and none of
+            the noise.
           </p>
           <div class="cta-row">
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
@@ -127,8 +127,14 @@
             </div>
           </div>
 
-          <div style="text-align: center; margin: 18px 0; color: var(--color-text-dim); font-size: 12.5px">
-            Click into a chain step &darr;
+          <div class="section-head" style="margin: 72px auto 32px">
+            <div class="kicker">Ask Descry</div>
+            <h2>Like getting the author on a call</h2>
+            <p>
+              Tricky changes used to get a call with whoever wrote them. Now
+              you can ask about any line and get answers grounded in the
+              actual code.
+            </p>
           </div>
 
           <div class="mockup" style="text-align: left">
@@ -232,66 +238,46 @@
         <div class="wrap">
           <div class="section-head">
             <div class="kicker">Why Descry</div>
-            <h2>A flat diff tells you what changed. Not why.</h2>
+            <h2>AI review catches the bugs. Not the bad decision behind them.</h2>
             <p>
-              Reviewing a 180-file PR as a wall of red and green lines doesn't
-              scale — people skim, rubber-stamp, and bugs ship. Descry
-              decomposes the change into the logical paths it actually took
-              through your code.
+              Teams now let AI review the code AI wrote. It flags the issues,
+              the fixes go in as patches, and nobody steps back to ask why
+              those issues were there at all. You don't need to read every
+              line to catch that. You need to see how the pieces fit together,
+              and that's what Descry shows you.
             </p>
           </div>
 
           <div class="grid">
             <div class="card">
               <div class="icon">⇶</div>
-              <h3>Flow-based walkthroughs</h3>
-              <p>
-                Every hunk is grouped into a named flow and ordered into
-                steps, so you review "what this PR does" instead of "which
-                files it touched."
-              </p>
+              <h3>See what the change does</h3>
+              <p>Every change grouped into named flows, so you review behavior instead of files.</p>
             </div>
             <div class="card">
               <div class="icon">◎</div>
-              <h3>Chain diagrams</h3>
-              <p>
-                See the real call chain behind a flow as a diagram. Click any
-                node to jump straight to that function's own diff.
-              </p>
-            </div>
-            <div class="card">
-              <div class="icon">✦</div>
-              <h3>Ask Descry</h3>
-              <p>
-                Chat scoped to a line, a step, or a whole flow — grounded in
-                the actual code, not a generic summary.
-              </p>
-            </div>
-            <div class="card">
-              <div class="icon">⇄</div>
-              <h3>Diff / Split / Base / PR views</h3>
-              <p>
-                Switch between an annotated diff, side-by-side split, or the
-                plain base/PR file, per step, without losing your place.
-              </p>
-            </div>
-            <div class="card">
-              <div class="icon">✎</div>
-              <h3>Anchored comments</h3>
-              <p>
-                Leave a comment on the exact lines it's about. On someone
-                else's PR it's your real review feedback; on your own
-                agent's diff it's what the agent resolves itself next.
-              </p>
+              <h3>See how it connects</h3>
+              <p>The real call chain behind each flow, so you can tell whether the design holds up.</p>
             </div>
             <div class="card">
               <div class="icon">⌁</div>
-              <h3>Works with your coding agent</h3>
-              <p>
-                Claude Code and Codex can generate the walkthrough themselves
-                right after implementing a plan, and answer your questions on
-                it live.
-              </p>
+              <h3>Your agent explains its own work</h3>
+              <p>Claude Code and Codex hand you a walkthrough of what they just built.</p>
+            </div>
+            <div class="card">
+              <div class="icon">✎</div>
+              <h3>Send fixes to the right place</h3>
+              <p>Comment on the lines that need rethinking. Your agent picks it up, or it goes back to the PR author.</p>
+            </div>
+            <div class="card">
+              <div class="icon">✦</div>
+              <h3>Ask anything, anywhere</h3>
+              <p>Questions scoped to a line, a step or a whole flow.</p>
+            </div>
+            <div class="card">
+              <div class="icon">⇄</div>
+              <h3>Every view you're used to</h3>
+              <p>Diff, split, or either full file, without losing your place.</p>
             </div>
           </div>
         </div>
@@ -300,7 +286,7 @@
       <section>
         <div class="wrap">
           <div class="cta-band">
-            <h2>Review your next PR the way you'd explain it out loud</h2>
+            <h2>Know what you're shipping before you ship it</h2>
             <p>Free to try. Runs locally as a desktop app.</p>
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
           </div>

@@ -43,11 +43,10 @@
       <section class="hero no-border" style="padding-bottom: 32px">
         <div class="wrap">
           <span class="eyebrow">Features</span>
-          <h1 style="font-size: 38px">Everything you need to actually review the change</h1>
+          <h1 style="font-size: 38px">See how the change fits together, not just what it changed</h1>
           <p class="lead">
-            Not another diff viewer with syntax highlighting. Descry
-            decomposes a PR into the logical work it does, and stays with you
-            while you work through it.
+            Descry lays out a change by what it does, so you can judge the
+            decisions behind it, not only the lines.
           </p>
         </div>
       </section>
@@ -103,6 +102,34 @@
 
           <div class="feature-row reverse">
             <div class="feature-copy">
+              <div class="tag">Agent integration</div>
+              <h3>Let your coding agent walk you through its own change</h3>
+              <p>
+                Descry ships an MCP server. Right after Claude Code or Codex
+                finishes implementing a plan, it can submit a walkthrough of
+                exactly what it changed — then stay live to answer your
+                follow-up questions itself, with full context on the repo.
+              </p>
+              <ul>
+                <li>Works on uncommitted changes, not just pushed branches</li>
+                <li>No separate LLM key needed — it rides on your agent's own session</li>
+              </ul>
+            </div>
+            <div class="mockup" style="margin: 0">
+              <div class="titlebar">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="appname">Descry</span>
+              </div>
+              <div class="body" style="font-size: 12.5px; color: var(--color-text-muted); font-family: ui-monospace, monospace">
+                <span class="pill">submit_walkthrough</span> succeeded — review is
+                ready in Descry.<br /><br />
+                Listening for questions on this review…
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-row">
+            <div class="feature-copy">
               <div class="tag">Chain diagrams</div>
               <h3>See the call chain, not just the files</h3>
               <p>
@@ -144,7 +171,7 @@
             </div>
           </div>
 
-          <div class="feature-row">
+          <div class="feature-row reverse">
             <div class="feature-copy">
               <div class="tag">Ask Descry</div>
               <h3>Ask about the code you're looking at</h3>
@@ -165,6 +192,45 @@
               </div>
               <div class="thread-box" style="margin: 16px">
                 <div class="thread-head">
+                  <span class="loc">&#128172; todo-service.ts:8</span>
+                  <span>&times;</span>
+                </div>
+                <div class="thread-body">
+                  <div class="chat-mock" style="border: none; padding: 0; background: none">
+                    <div class="turn-user"><span>Shouldn't we validate that the date is in the future?</span></div>
+                    <div class="turn-assistant">
+                      <span class="who">descry</span>
+                      <p>No &mdash; a past due date is a legitimate thing to add. Say you're logging "renew passport" a day late: it should show up as overdue immediately, not get rejected on entry.</p>
+                      <p>The overdue check in <span class="pill">flow 2</span> just compares the due date against now, so this already works.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="reply-row" style="margin: 0 16px 16px">Reply&hellip;</div>
+            </div>
+          </div>
+
+          <div class="feature-row">
+            <div class="feature-copy">
+              <div class="tag">Proposed comments</div>
+              <h3>When the chat finds a problem, the comment writes itself</h3>
+              <p>
+                Push back on something in the chat. Once Descry agrees there's
+                a real problem, it drafts the review comment from your
+                conversation, and one click adds it to your review.
+              </p>
+              <ul>
+                <li>Anchored to the exact lines the conversation was about</li>
+                <li>Nothing is added until you approve it</li>
+              </ul>
+            </div>
+            <div class="mockup" style="margin: 0">
+              <div class="titlebar">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="appname">Descry</span>
+              </div>
+              <div class="thread-box" style="margin: 16px">
+                <div class="thread-head">
                   <span class="loc">&#128172; cli.ts:16</span>
                   <span>&times;</span>
                 </div>
@@ -174,7 +240,11 @@
                     <div class="turn-assistant">
                       <span class="who">descry</span>
                       <p>Yeah, you're right. <code>new Date("banana")</code> gives <code>Invalid Date</code>, and <code>isOverdue()</code> does <code>dueDate &lt; now</code> &mdash; always false, so it silently never counts as overdue instead of erroring.</p>
-                      <p>We should handle this, just not as part of this change. Want me to track it as a comment?</p>
+                      <div class="proposed-card">
+                        <div class="proposed-head"><span class="chev">&#9662;</span> Proposed comment</div>
+                        <p>Validate the date parsed out of <code>--due=</code> and reject an invalid one, instead of silently creating a todo that can never be flagged as overdue.</p>
+                        <span class="add-btn">Add comment</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -184,39 +254,6 @@
           </div>
 
           <div class="feature-row reverse">
-            <div class="feature-copy">
-              <div class="tag">Views</div>
-              <h3>Diff, Split, Base, or PR — your call, per step</h3>
-              <p>
-                Toggle between an annotated diff, a side-by-side split, or
-                the plain file as it stood on either branch. Your place in
-                the step is kept across the switch.
-              </p>
-            </div>
-            <div class="mockup" style="margin: 0">
-              <div class="titlebar">
-                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-                <span class="appname">Descry</span>
-              </div>
-              <div class="tab-bar">
-                <div class="tabs">
-                  <span class="tab">Overview</span><span class="tab active">Diff</span>
-                  <span class="tab">Split</span><span class="tab">Base</span><span class="tab">PR</span>
-                </div>
-                <div class="meta"><span class="sha">a0675dbc1bb3</span></div>
-              </div>
-              <div class="called-by" style="border-bottom: none; padding-top: 14px">src/store/todo-store.ts</div>
-              <div class="diffcode" style="padding-bottom: 16px">
-                <div class="diffline add"><span class="gut">18</span><span class="mark">+</span><span class="code">  overdue(now: Date): Todo[] {</span></div>
-                <div class="diffline add"><span class="gut">19</span><span class="mark">+</span><span class="code">    return this.todos</span></div>
-                <div class="diffline add"><span class="gut">20</span><span class="mark">+</span><span class="code">      .filter((t) =&gt; isOverdue(t, now))</span></div>
-                <div class="diffline add"><span class="gut">21</span><span class="mark">+</span><span class="code">      .sort((a, b) =&gt; a.dueDate!.getTime() - b.dueDate!.getTime());</span></div>
-                <div class="diffline add"><span class="gut">22</span><span class="mark">+</span><span class="code">  }</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="feature-row">
             <div class="feature-copy">
               <div class="tag">Comments</div>
               <h3>A comment is always headed somewhere specific</h3>
@@ -258,30 +295,35 @@
             </div>
           </div>
 
-          <div class="feature-row reverse">
+          <div class="feature-row">
             <div class="feature-copy">
-              <div class="tag">Agent integration</div>
-              <h3>Let your coding agent walk you through its own change</h3>
+              <div class="tag">Views</div>
+              <h3>Diff, Split, Base, or PR — your call, per step</h3>
               <p>
-                Descry ships an MCP server. Right after Claude Code or Codex
-                finishes implementing a plan, it can submit a walkthrough of
-                exactly what it changed — then stay live to answer your
-                follow-up questions itself, with full context on the repo.
+                Toggle between an annotated diff, a side-by-side split, or
+                the plain file as it stood on either branch. Your place in
+                the step is kept across the switch.
               </p>
-              <ul>
-                <li>Works on uncommitted changes, not just pushed branches</li>
-                <li>No separate LLM key needed — it rides on your agent's own session</li>
-              </ul>
             </div>
             <div class="mockup" style="margin: 0">
               <div class="titlebar">
                 <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
                 <span class="appname">Descry</span>
               </div>
-              <div class="body" style="font-size: 12.5px; color: var(--color-text-muted); font-family: ui-monospace, monospace">
-                <span class="pill">submit_walkthrough</span> succeeded — review is
-                ready in Descry.<br /><br />
-                Listening for questions on this review…
+              <div class="tab-bar">
+                <div class="tabs">
+                  <span class="tab">Overview</span><span class="tab active">Diff</span>
+                  <span class="tab">Split</span><span class="tab">Base</span><span class="tab">PR</span>
+                </div>
+                <div class="meta"><span class="sha">a0675dbc1bb3</span></div>
+              </div>
+              <div class="called-by" style="border-bottom: none; padding-top: 14px">src/store/todo-store.ts</div>
+              <div class="diffcode" style="padding-bottom: 16px">
+                <div class="diffline add"><span class="gut">18</span><span class="mark">+</span><span class="code">  overdue(now: Date): Todo[] {</span></div>
+                <div class="diffline add"><span class="gut">19</span><span class="mark">+</span><span class="code">    return this.todos</span></div>
+                <div class="diffline add"><span class="gut">20</span><span class="mark">+</span><span class="code">      .filter((t) =&gt; isOverdue(t, now))</span></div>
+                <div class="diffline add"><span class="gut">21</span><span class="mark">+</span><span class="code">      .sort((a, b) =&gt; a.dueDate!.getTime() - b.dueDate!.getTime());</span></div>
+                <div class="diffline add"><span class="gut">22</span><span class="mark">+</span><span class="code">  }</span></div>
               </div>
             </div>
           </div>
@@ -291,7 +333,7 @@
       <section>
         <div class="wrap">
           <div class="cta-band">
-            <h2>Try it on your next PR</h2>
+            <h2>Try it on the next change being shipped</h2>
             <p>Takes a few minutes to set up.</p>
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
           </div>
