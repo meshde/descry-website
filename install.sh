@@ -1,7 +1,7 @@
 #!/bin/sh
 # Descry installer for macOS (Apple Silicon).
 #
-#   curl -fsSL https://descry-website.pages.dev/install.sh | sh
+#   curl -fsSL https://descryhq.com/install.sh | sh
 #
 # Downloads the latest Descry release from GitHub, installs it into
 # /Applications (or ~/Applications if /Applications isn't writable),
