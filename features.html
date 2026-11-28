@@ -10,6 +10,7 @@
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/analytics.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,7 +28,6 @@
         <nav class="primary">
           <a href="features.html" class="active">Features</a>
           <a href="getting-started.html">Getting started</a>
-          <a href="getting-started.html#install">Download</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px">
           <a
@@ -53,7 +53,7 @@
 
       <section class="no-border">
         <div class="wrap">
-          <div class="feature-row">
+          <div class="feature-row" data-section="walkthroughs">
             <div class="feature-copy">
               <div class="tag">Walkthroughs</div>
               <h3>Flows instead of files</h3>
@@ -100,7 +100,7 @@
             </div>
           </div>
 
-          <div class="feature-row reverse">
+          <div class="feature-row reverse" data-section="agent_integration">
             <div class="feature-copy">
               <div class="tag">Agent integration</div>
               <h3>Let your coding agent walk you through its own change</h3>
@@ -128,7 +128,7 @@
             </div>
           </div>
 
-          <div class="feature-row">
+          <div class="feature-row" data-section="chain_diagrams">
             <div class="feature-copy">
               <div class="tag">Chain diagrams</div>
               <h3>See the call chain, not just the files</h3>
@@ -171,7 +171,7 @@
             </div>
           </div>
 
-          <div class="feature-row reverse">
+          <div class="feature-row reverse" data-section="ask_descry">
             <div class="feature-copy">
               <div class="tag">Ask Descry</div>
               <h3>Ask about the code you're looking at</h3>
@@ -210,7 +210,7 @@
             </div>
           </div>
 
-          <div class="feature-row">
+          <div class="feature-row" data-section="proposed_comments">
             <div class="feature-copy">
               <div class="tag">Proposed comments</div>
               <h3>When the chat finds a problem, the comment writes itself</h3>
@@ -253,7 +253,7 @@
             </div>
           </div>
 
-          <div class="feature-row reverse">
+          <div class="feature-row reverse" data-section="comments">
             <div class="feature-copy">
               <div class="tag">Comments</div>
               <h3>A comment is always headed somewhere specific</h3>
@@ -295,7 +295,7 @@
             </div>
           </div>
 
-          <div class="feature-row">
+          <div class="feature-row" data-section="views">
             <div class="feature-copy">
               <div class="tag">Views</div>
               <h3>Diff, Split, Base, or PR — your call, per step</h3>
@@ -332,7 +332,7 @@
 
       <section>
         <div class="wrap">
-          <div class="cta-band">
+          <div class="cta-band" data-section="closing_cta">
             <h2>Try it on the next change being shipped</h2>
             <p>Takes a few minutes to set up.</p>
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
@@ -350,7 +350,7 @@
         <div class="links">
           <a href="features.html">Features</a>
           <a href="getting-started.html">Getting started</a>
-          <a href="getting-started.html#install">Download</a>
+          <a href="getting-started.html#install">Install</a>
           <a href="https://github.com/meshde/descry-releases/issues/new">Report an issue</a>
         </div>
         <small>&copy; 2026 Descry</small>

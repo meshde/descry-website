@@ -10,6 +10,7 @@
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/analytics.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,14 +28,13 @@
         <nav class="primary">
           <a href="features.html">Features</a>
           <a href="getting-started.html" class="active">Getting started</a>
-          <a href="getting-started.html#install">Download</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px">
           <a
             class="btn btn-ghost"
             href="https://github.com/meshde/descry-releases/issues/new"
           >Report an issue</a>
-          <a class="btn btn-accent" href="getting-started.html#install">Download</a>
+          <a class="btn btn-accent" href="getting-started.html#install">Install</a>
         </div>
       </div>
     </header>
@@ -59,7 +59,7 @@
             <h2 style="font-size: 20px">1. Install Descry</h2>
           </div>
           <div class="steps">
-            <div class="step" id="install">
+            <div class="step" id="install" data-section="install">
               <div class="num">1</div>
               <div>
                 <h3>Install the app</h3>
@@ -146,10 +146,10 @@
 
       <section>
         <div class="wrap">
-          <div class="cta-band">
+          <div class="cta-band" data-section="closing_cta">
             <h2>Ready when you are</h2>
-            <p>Download Descry and point it at the next change being shipped.</p>
-            <a class="btn btn-accent" href="getting-started.html#install">Download Descry</a>
+            <p>Install Descry and point it at the next change being shipped.</p>
+            <a class="btn btn-accent" href="getting-started.html#install">Install Descry</a>
           </div>
         </div>
       </section>
@@ -164,7 +164,7 @@
         <div class="links">
           <a href="features.html">Features</a>
           <a href="getting-started.html">Getting started</a>
-          <a href="getting-started.html#install">Download</a>
+          <a href="getting-started.html#install">Install</a>
           <a href="https://github.com/meshde/descry-releases/issues/new">Report an issue</a>
         </div>
         <small>&copy; 2026 Descry</small>
@@ -172,11 +172,18 @@
     </footer>
     <script>
       document.querySelectorAll(".install-cmd").forEach((box) => {
+        // Counts a manual select + Cmd+C too. The button path writes to the
+        // clipboard directly and never fires this event, so nothing is
+        // double-counted.
+        box.querySelector("code").addEventListener("copy", () => {
+          window.descryTrack("copy_install_command", { method: "keyboard" });
+        });
         const btn = box.querySelector(".copy-btn");
         btn.addEventListener("click", async () => {
           try {
             await navigator.clipboard.writeText(box.querySelector("code").textContent);
             btn.textContent = "Copied";
+            window.descryTrack("copy_install_command", { method: "button" });
           } catch {
             btn.textContent = "Press Cmd+C";
             getSelection().selectAllChildren(box.querySelector("code"));

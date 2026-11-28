@@ -10,6 +10,7 @@
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/analytics.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,7 +28,6 @@
         <nav class="primary">
           <a href="features.html">Features</a>
           <a href="getting-started.html">Getting started</a>
-          <a href="getting-started.html#install">Download</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px">
           <a
@@ -40,7 +40,7 @@
     </header>
 
     <main>
-      <section class="hero no-border">
+      <section class="hero no-border" data-section="hero">
         <div class="wrap">
           <span class="eyebrow">Desktop app · macOS</span>
           <h1>Take back control of your code<br />from the machines</h1>
@@ -127,7 +127,7 @@
             </div>
           </div>
 
-          <div class="section-head" style="margin: 72px auto 32px">
+          <div class="section-head" style="margin: 72px auto 32px" data-section="ask_descry">
             <div class="kicker">Ask Descry</div>
             <h2>Like getting the author on a call</h2>
             <p>
@@ -234,7 +234,7 @@
         </div>
       </section>
 
-      <section>
+      <section data-section="why_descry">
         <div class="wrap">
           <div class="section-head">
             <div class="kicker">Why Descry</div>
@@ -285,7 +285,7 @@
 
       <section>
         <div class="wrap">
-          <div class="cta-band">
+          <div class="cta-band" data-section="closing_cta">
             <h2>Know what you're shipping before you ship it</h2>
             <p>Free to try. Runs locally as a desktop app.</p>
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
@@ -303,7 +303,7 @@
         <div class="links">
           <a href="features.html">Features</a>
           <a href="getting-started.html">Getting started</a>
-          <a href="getting-started.html#install">Download</a>
+          <a href="getting-started.html#install">Install</a>
           <a href="https://github.com/meshde/descry-releases/issues/new">Report an issue</a>
         </div>
         <small>&copy; 2026 Descry</small>
