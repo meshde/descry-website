@@ -48,7 +48,7 @@
             target="_blank"
             rel="noopener"
             >7 in 10 engineers approve AI-generated code they don&rsquo;t
-            fully understand <span class="eyebrow-source">&mdash; LeadDev, 2026</span></a
+            fully understand <span class="eyebrow-source">&mdash; LeadDev and CodeRabbit, 2026</span></a
           >
           <h1>Take back control of your code<br />from the machines</h1>
           <p class="lead">
@@ -247,13 +247,13 @@
             <div class="kicker">Why Descry</div>
             <h2>AI review catches the bugs. Not the bad decision behind them.</h2>
             <p>
-              Teams now let AI review the code AI wrote. It flags the issues,
-              the fixes go in as patches, and reviewers rubber-stamp the rest.
-              Every merge like that adds comprehension debt: code that works,
-              but that nobody on the team actually understands. That debt comes
-              due at 2 am, when someone has to debug it during an incident. You
-              don't need to read every line to pay it down. You need to see how the pieces
-              fit together, and that's what Descry shows you.
+              Teams let AI review the code AI wrote, then rubber-stamp the rest.
+              Every merge like that adds comprehension debt: working code that
+              nobody understands, until it breaks at 2 am.
+            </p>
+            <p>
+              You don't need to read every line to pay it down. You need to see
+              how the pieces fit together. That's what Descry shows you.
             </p>
           </div>
 
@@ -262,6 +262,11 @@
               <div class="icon">⇶</div>
               <h3>See what the change does</h3>
               <p>Every change grouped into named flows, so you review behavior instead of files.</p>
+            </div>
+            <div class="card">
+              <div class="icon">{ }</div>
+              <h3>More than an LLM summary</h3>
+              <p>Your agent groups and explains the change. The call chains are traced from your code, and every explanation sits next to the real diff, so you can check it.</p>
             </div>
             <div class="card">
               <div class="icon">◎</div>
@@ -283,12 +288,42 @@
               <h3>Ask anything, anywhere</h3>
               <p>Questions scoped to a line, a step or a whole flow.</p>
             </div>
-            <div class="card">
-              <div class="icon">{ }</div>
-              <h3>Not an LLM summary</h3>
-              <p>The structure comes from your code, not a model's guess. Call chains are traced from how the code actually runs, and every explanation sits right next to the real diff, so you can check it.</p>
-            </div>
           </div>
+        </div>
+      </section>
+
+      <section data-section="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">FAQ</div>
+            <h2>Before you install</h2>
+          </div>
+          <dl class="faq">
+            <div class="faq-item">
+              <dt>Where does my code go?</dt>
+              <dd>Your code stays between you and your coding agent. Descry never sends it to our servers.</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Is it free?</dt>
+              <dd>Yes. Descry is free to use. You pay for your own coding agent as usual.</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Do I need an API key?</dt>
+              <dd>No. Descry works through your agent's own session.</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Which agents does it work with?</dt>
+              <dd>Claude Code, Codex and other MCP-capable agents.</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Which languages does it support?</dt>
+              <dd>TypeScript, JavaScript, Python, Go, Rust, Java, Kotlin, Scala, C, C++, C#, Ruby, PHP, Swift and Lua, with more coming soon.</dd>
+            </div>
+            <div class="faq-item">
+              <dt>Which platforms does it run on?</dt>
+              <dd>macOS with Apple Silicon today. Support for more platforms is coming soon.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -298,7 +333,8 @@
             <h2>Know what your team is merging, without reading every line</h2>
             <p>
               Reviews go faster when you're not piecing together what a change
-              is meant to do. Free to try, and it runs locally on your Mac.
+              is meant to do. Free, and it runs locally on your Mac.
+              Support for more platforms is coming soon.
             </p>
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
           </div>
