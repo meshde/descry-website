@@ -1,0 +1,123 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { DEMOS, prUrl, type Demo } from "./demos";
+
+/** The script and stylesheets the build produced for the demo pages. */
+export type ClientAssets = { scripts: string[]; styles: string[] };
+
+function SiteHeader() {
+  return (
+    <header className="site">
+      <div className="wrap bar">
+        <a className="brand" href="/">
+          <img src="/assets/icon.png" alt="" />
+          Descry
+        </a>
+        <nav className="primary">
+          <a href="/features.html">Features</a>
+          <a href="/getting-started.html">Getting started</a>
+        </nav>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <a
+            className="btn btn-ghost"
+            href="https://github.com/meshde/descry-releases/issues/new"
+          >
+            Report an issue
+          </a>
+          <a className="btn btn-accent" href="/getting-started.html">
+            Get started
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function DemoPage({ demo, assets }: { demo: Demo; assets: ClientAssets }) {
+  const description = `A Descry walkthrough of ${demo.repo} #${demo.prNumber}: ${demo.summary}`;
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{`${demo.repo} #${demo.prNumber} — a Descry walkthrough`}</title>
+        <meta name="description" content={description} />
+        <link rel="icon" href="/assets/icon.png" />
+        {/* The library's styles first, so the site's own header styles win. */}
+        {assets.styles.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+        <link rel="stylesheet" href="/assets/styles.css" />
+        <script src="/assets/analytics.js" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <div className="demo-page">
+          <SiteHeader />
+          <div className="demo-intro">
+            <h1>{demo.title}</h1>
+            <span>
+              <a href={prUrl(demo)} target="_blank" rel="noopener">
+                {demo.repo} #{demo.prNumber}
+              </a>{" "}
+              · Code from {demo.repo}, {demo.license} license. This is a live
+              Descry walkthrough: click around as you would in the app.
+            </span>
+          </div>
+          <div
+            id="demo-root"
+            data-slug={demo.slug}
+            data-bundle-url={`/demos/${demo.slug}/walkthrough.json`}
+            data-base-branch={demo.baseBranch}
+          />
+        </div>
+        {assets.scripts.map((src) => (
+          <script key={src} type="module" src={src} />
+        ))}
+      </body>
+    </html>
+  );
+}
+
+/** One demo's whole page. */
+export function renderDemoPage(slug: string, assets: ClientAssets): string {
+  const demo = DEMOS.find((d) => d.slug === slug);
+  if (!demo) throw new Error(`no demo called ${slug}`);
+  return `<!doctype html>\n${renderToStaticMarkup(<DemoPage demo={demo} assets={assets} />)}\n`;
+}
+
+/** The homepage section that lists every demo. */
+export function renderDemoSection(): string {
+  return renderToStaticMarkup(
+    <section data-section="demos">
+      <div className="wrap">
+        <div className="section-head">
+          <div className="kicker">Live demos</div>
+          <h2>See how Descry walks through well-known open-source PRs</h2>
+          <p>
+            Each demo is a real merged pull request, walked through by Descry.
+            Click around exactly as you would in the app.
+          </p>
+        </div>
+        <div className="demo-cards">
+          {DEMOS.map((demo) => (
+            <a key={demo.slug} className="demo-card" href={`/demos/${demo.slug}/`}>
+              <span className="demo-repo">
+                {demo.repo} #{demo.prNumber}
+              </span>
+              <h3>{demo.title}</h3>
+              <p>{demo.summary}</p>
+              <span className="demo-lang">{demo.language}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>,
+  );
+}
+
+export const demoSlugs = DEMOS.map((d) => d.slug);
