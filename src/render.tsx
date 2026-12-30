@@ -141,14 +141,14 @@ export function renderDemoEmbed(slug: string, assets: ClientAssets): string {
 /** The homepage section that lists every demo. */
 export function renderDemoSection(): string {
   return renderToStaticMarkup(
-    <section id="demos" data-section="demos">
+    <section data-section="demos">
       <div className="wrap">
         <div className="section-head">
-          <div className="kicker">Live demos</div>
-          <h2>See how Descry walks through well-known open-source PRs</h2>
+          <div className="kicker">More demos</div>
+          <h2>Try it on a project you know</h2>
           <p>
-            Each demo is a real merged pull request, walked through by Descry.
-            Click around exactly as you would in the app.
+            Every one is a real merged pull request from Flask, Deno, Axum,
+            TanStack Query or Hono, walked through by Descry.
           </p>
         </div>
         <div className="demo-cards">

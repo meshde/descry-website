@@ -378,7 +378,7 @@ nav.primary a.active {
 }
 
 /* Clears the sticky header when "Try a live demo" scrolls here. */
-#demos {
+#homepage-demo {
   scroll-margin-top: 64px;
 }
 
