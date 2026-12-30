@@ -59,185 +59,73 @@
           </p>
           <div class="cta-row">
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
+            <a class="btn btn-ghost" href="#demos" data-track="live_demo">Try a live demo</a>
             <a class="btn btn-ghost" href="features.html">See features</a>
           </div>
 
-          <div class="mockup" style="text-align: left">
-            <div class="titlebar">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-              <span class="appname">Descry</span>
-            </div>
-            <div class="crumb-bar">
-              <span class="crumbs">&larr; Reviews &nbsp;|&nbsp; <b>Add due dates and an overdue command to the to-do CLI</b></span>
-            </div>
-            <div style="display: flex">
-              <div class="side-panel" style="width: 240px; flex-shrink: 0">
-                <div class="side-label">Flows &middot; 4</div>
-                <div class="flow-item active">
-                  <b>1. Give todos a due date</b>
-                  <div class="flow-desc">Adds a due date to a todo at creation time, the foundation the overdue flow builds on.</div>
-                  <div class="flow-meta">3 steps &middot; 5 hunks</div>
-                </div>
-                <div class="flow-item">
-                  <b>2. Surface overdue todos to the user</b>
-                  <div class="flow-desc">A todo with a due date is only useful if something tells you it's late.</div>
-                  <div class="flow-meta">2 steps &middot; 7 hunks</div>
-                </div>
-                <div class="flow-item">
-                  <b>3. Other / shared changes</b>
-                  <div class="flow-desc">Changes not assigned to a specific flow</div>
-                  <div class="flow-meta">1 step &middot; 6 hunks</div>
-                </div>
-                <div class="flow-item">
-                  <b>4. Tests</b>
-                  <div class="flow-desc">Test-file changes.</div>
-                  <div class="flow-meta">1 step &middot; 1 hunk</div>
-                </div>
-              </div>
-              <div style="flex: 1; min-width: 0">
-                <div class="tab-bar">
-                  <div class="tabs">
-                    <span class="tab active">Overview</span><span class="tab">Diff</span>
-                    <span class="tab">Split</span><span class="tab">Base</span><span class="tab">PR</span>
-                  </div>
-                </div>
-                <div class="step-head" style="padding-bottom: 6px">
-                  <h4 style="font-size: 17px">Give todos a due date</h4>
-                  <p>Adds a due date to a todo at creation time, the foundation the overdue flow builds on.</p>
-                </div>
-                <div style="padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 10px">
-                  <div class="step-head" style="padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface)">
-                    <div class="title-row">
-                      <div>
-                        <h4 style="font-size: 14px">1. addTodo passes the due date down to the store</h4>
-                        <p style="font-size: 12.5px">Adding a todo now threads an optional due date from the service straight into the store.</p>
-                      </div>
-                    </div>
-                    <div class="actions" style="margin-top: 10px">
-                      <span class="pill-btn">See changes &rarr;</span>
-                      <span class="pill-btn">&#x1F517; Chain diagram</span>
-                    </div>
-                  </div>
-                  <div class="step-head" style="padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface)">
-                    <div class="title-row">
-                      <div>
-                        <h4 style="font-size: 14px">2. extractDueDate()</h4>
-                        <p style="font-size: 12.5px">The add command accepts a trailing --due=YYYY-MM-DD flag and strips it out of the todo's own text.</p>
-                      </div>
-                    </div>
-                    <div class="actions" style="margin-top: 10px">
-                      <span class="pill-btn">See changes &rarr;</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <figure class="mockup hero-video">
+            <video
+              id="hero-video"
+              src="assets/descry-hero.mp4"
+              poster="assets/descry-hero-poster.jpg"
+              width="1920"
+              height="1080"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Descry product video"
+              aria-describedby="hero-video-desc"
+            ></video>
+            <script>
+              // With reduced motion the video waits on its poster for the play
+              // button. This runs as soon as the video is parsed, before it
+              // can start. It swaps in a copy without autoplay rather than
+              // pausing it, because Safari shows its native controls on an
+              // autoplay video that stays paused.
+              if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                var v = document.getElementById("hero-video");
+                var still = v.cloneNode(false);
+                still.removeAttribute("autoplay");
+                v.replaceWith(still);
+              }
+            </script>
+            <button class="video-toggle" type="button" aria-label="Pause video" aria-controls="hero-video">
+              <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1" /><rect x="9" y="3" width="3" height="10" rx="1" /></svg>
+              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" /></svg>
+            </button>
+            <figcaption id="hero-video-desc" class="visually-hidden">
+              A 25-second silent video. Code scrolls past while the text reads
+              &ldquo;AI ships code at lightning speed. Understanding moves at
+              human speed.&rdquo; Descry then splits a code change into named
+              flows, shows a chain diagram of how the pieces connect, and
+              opens a conversation on a single line of code. The reviewer
+              disagrees with the change, Descry agrees and proposes a review
+              comment, and the reviewer adds it with one click. It ends on the
+              Descry logo, descryhq.com and the install command.
+            </figcaption>
+          </figure>
 
-          <div class="section-head" style="margin: 72px auto 32px" data-section="ask_descry">
-            <div class="kicker">Ask Descry</div>
-            <h2>Like getting the author on a call</h2>
+          <div class="section-head" style="margin: 72px auto 32px" data-section="homepage_demo">
+            <div class="kicker">Live demo</div>
+            <h2>Click around a real PR</h2>
             <p>
-              Tricky changes used to get a call with whoever wrote them. Now
-              you can ask about any line and get answers grounded in the
-              actual code.
+              A merged pull request from Hono, walked through by Descry. It
+              runs right here, with nothing to install.
             </p>
           </div>
 
-          <div class="mockup" style="text-align: left">
-            <div class="titlebar">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-              <span class="appname">Descry</span>
-            </div>
-            <div class="crumb-bar">
-              <span class="crumbs">&larr; Reviews &nbsp;|&nbsp; <b>Add due dates and an overdue command to the to-do CLI</b></span>
-            </div>
-            <div style="display: flex">
-              <div class="side-panel" style="width: 220px; flex-shrink: 0">
-                <div class="node-item active">
-                  <span>.addTodo()</span>
-                  <span style="display: flex; align-items: center; gap: 6px">
-                    <span class="badge-num">1</span><span style="color: var(--color-text-dim)">&#9675;</span>
-                  </span>
-                </div>
-                <div class="node-item indent">
-                  <span>.add()</span>
-                  <span style="display: flex; align-items: center; gap: 6px">
-                    <span class="badge-num">1</span><span style="color: var(--color-text-dim)">&#9675;</span>
-                  </span>
-                </div>
-                <div class="node-item ref">&#8646; 1 reference</div>
-                <div class="node-item indent">
-                  <span>Todo</span>
-                  <span style="display: flex; align-items: center; gap: 6px">
-                    <span class="badge-num">1</span><span style="color: var(--color-text-dim)">&#9675;</span>
-                  </span>
-                </div>
-              </div>
-              <div style="flex: 1; min-width: 0">
-                <div class="tab-bar">
-                  <div class="tabs">
-                    <span class="tab">Overview</span><span class="tab active">Diff</span>
-                    <span class="tab">Split</span><span class="tab">Base</span><span class="tab">PR</span>
-                  </div>
-                  <div class="meta">
-                    <span>Todo</span>
-                    <span class="sha">a0675dbc1bb3</span>
-                  </div>
-                </div>
-                <div class="step-head">
-                  <div class="title-row">
-                    <div>
-                      <h4>addTodo passes the due date down to the store</h4>
-                      <p>Adding a todo now threads an optional due date from the service straight into the store, with no due date defaulting to none.</p>
-                    </div>
-                    <div class="actions">
-                      <span class="pill-btn">&#x1F517; Chain diagram</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="called-by">Called by: <b>main()</b></div>
-                <div class="file-row">
-                  <span>src/services/todo-service.ts</span>
-                  <span class="hunks">1 hunk</span>
-                </div>
-                <div class="hunk-row">
-                  <div class="left">
-                    <span class="sparkle">&#10022;</span>
-                    <span class="symbol">.addTodo()</span>
-                    <span class="desc">&nbsp;The service's addTodo now takes an optional due date and passes it straight through to the store.</span>
-                  </div>
-                  <div class="right">
-                    <span class="comment-count">&#128172; 1</span>
-                    <span class="stat-add">+2</span><span class="stat-del">-2</span>
-                  </div>
-                </div>
-                <div class="diffcode" style="padding-top: 10px">
-                  <div class="diffline del"><span class="gut">7</span><span class="mark">&minus;</span><span class="code">  addTodo(text: string): Todo {</span></div>
-                  <div class="diffline del"><span class="gut">8</span><span class="mark">&minus;</span><span class="code">    return this.store.add(text);</span></div>
-                  <div class="diffline add anchor"><span class="gut">7</span><span class="mark">+</span><span class="code">  addTodo(text: string, dueDate: Date | null = null): Todo {</span></div>
-                  <div class="diffline add"><span class="gut">8</span><span class="mark">+</span><span class="code">    return this.store.add(text, dueDate);</span></div>
-                </div>
-                <div style="height: 10px"></div>
-                <div class="thread-box">
-                  <div class="thread-head">
-                    <span class="loc">&#128172; todo-service.ts:8</span>
-                    <span>&times;</span>
-                  </div>
-                  <div class="thread-body">
-                    <div class="chat-mock" style="border: none; padding: 0; background: none">
-                      <div class="turn-user"><span>Shouldn't we validate that the date is in the future?</span></div>
-                      <div class="turn-assistant">
-                        <span class="who">descry</span>
-                        <p>No &mdash; a past due date is a legitimate thing to add. Say you're logging "renew passport" a day late: it should show up as overdue immediately, not get rejected on entry.</p>
-                        <p>The overdue check in <span class="pill">flow 2</span> just compares the due date against now, so this already works.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="mockup demo-embed">
+            <iframe
+              src="/demos/hono-5556/embed/"
+              title="Live Descry walkthrough of Hono pull request 5556"
+              loading="lazy"
+            ></iframe>
           </div>
+          <p class="demo-embed-link">
+            <a href="/demos/hono-5556/">Open it full screen &rarr;</a>
+          </p>
         </div>
       </section>
 
@@ -287,8 +175,8 @@
             </div>
             <div class="card">
               <div class="icon">✦</div>
-              <h3>Ask anything, anywhere</h3>
-              <p>Questions scoped to a line, a step or a whole flow.</p>
+              <h3>Like getting the author on a call</h3>
+              <p>Ask about any line, step or whole flow, and get answers grounded in the actual code.</p>
             </div>
           </div>
         </div>
@@ -360,15 +248,46 @@
       </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
     <script>
-      document.querySelectorAll(".diffline .code").forEach((el) => {
-        el.classList.add("language-typescript");
-        Prism.highlightElement(el);
-      });
+      (function () {
+        var video = document.getElementById("hero-video");
+        var toggle = document.querySelector(".hero-video .video-toggle");
+        var track = function (event, props) {
+          if (window.descryTrack) window.descryTrack(event, props);
+        };
+
+        function sync() {
+          var playing = !video.paused;
+          toggle.classList.toggle("is-paused", !playing);
+          toggle.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+        }
+        video.addEventListener("play", sync);
+        video.addEventListener("pause", sync);
+        sync();
+
+        var played = false;
+        var userStarted = false;
+        video.addEventListener("playing", function () {
+          if (played) return;
+          played = true;
+          track("hero_video_played", { trigger: userStarted ? "button" : "autoplay" });
+        });
+
+        toggle.addEventListener("click", function () {
+          if (video.paused) {
+            userStarted = true;
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+
+        document.querySelectorAll('[data-track="live_demo"]').forEach(function (a) {
+          a.addEventListener("click", function () {
+            track("live_demo_clicked", { placement: "hero" });
+          });
+        });
+      })();
     </script>
   </body>
 </html>

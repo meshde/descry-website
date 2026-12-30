@@ -8,6 +8,9 @@
 //   section_viewed          a tagged section scrolled into view (once per page load)
 //   cta_clicked             a button or nav/footer link was clicked
 //   copy_install_command    the install command was copied (button or Cmd+C)
+//   hero_video_played       the homepage hero video started (once per page load;
+//                           trigger is "autoplay" or "button")
+//   live_demo_clicked       the hero's "Try a live demo" button was clicked
 //
 // Install-script events (install_started, install_completed, install_failed)
 // are sent server-side by functions/api/install-event.js, not from here.

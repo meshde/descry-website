@@ -8,8 +8,13 @@ import { DemoApp } from "./demo-app";
 // data on demand.
 const root = document.getElementById("demo-root");
 if (root) {
-  const { slug, bundleUrl, baseBranch } = root.dataset;
+  const { slug, bundleUrl, baseBranch, tourOnRequest } = root.dataset;
   createRoot(root).render(
-    <DemoApp slug={slug!} bundleUrl={bundleUrl!} baseBranch={baseBranch!} />,
+    <DemoApp
+      slug={slug!}
+      bundleUrl={bundleUrl!}
+      baseBranch={baseBranch!}
+      tourOnRequest={tourOnRequest !== undefined}
+    />,
   );
 }

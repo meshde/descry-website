@@ -90,10 +90,58 @@ export function renderDemoPage(slug: string, assets: ClientAssets): string {
   return `<!doctype html>\n${renderToStaticMarkup(<DemoPage demo={demo} assets={assets} />)}\n`;
 }
 
+/** One demo on its own, with no site header, for the homepage to show in
+ * an iframe. The iframe keeps the walkthrough's styles off the homepage.
+ * Its tour only starts from the walkthrough's tour button. */
+function DemoEmbed({ demo, assets }: { demo: Demo; assets: ClientAssets }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{`${demo.repo} #${demo.prNumber} — a Descry walkthrough`}</title>
+        <meta name="robots" content="noindex" />
+        {assets.styles.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+        <link rel="stylesheet" href="/assets/styles.css" />
+        <script src="/assets/analytics.js" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <div className="demo-page">
+          <div
+            id="demo-root"
+            data-slug={demo.slug}
+            data-bundle-url={`/demos/${demo.slug}/walkthrough.json`}
+            data-base-branch={demo.baseBranch}
+            data-tour-on-request=""
+          />
+        </div>
+        {assets.scripts.map((src) => (
+          <script key={src} type="module" src={src} />
+        ))}
+      </body>
+    </html>
+  );
+}
+
+/** One demo's embed page, served at `/demos/<slug>/embed/`. */
+export function renderDemoEmbed(slug: string, assets: ClientAssets): string {
+  const demo = DEMOS.find((d) => d.slug === slug);
+  if (!demo) throw new Error(`no demo called ${slug}`);
+  return `<!doctype html>\n${renderToStaticMarkup(<DemoEmbed demo={demo} assets={assets} />)}\n`;
+}
+
 /** The homepage section that lists every demo. */
 export function renderDemoSection(): string {
   return renderToStaticMarkup(
-    <section data-section="demos">
+    <section id="demos" data-section="demos">
       <div className="wrap">
         <div className="section-head">
           <div className="kicker">Live demos</div>

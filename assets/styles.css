@@ -283,6 +283,144 @@ nav.primary a.active {
   padding: 0;
 }
 
+/* ---------- Hero video ---------- */
+
+/* Same frame as .mockup. The aspect ratio reserves the space before the
+   video loads, so nothing below it moves. */
+/* The hero video and the homepage demo share one size, wider than the
+   page column. */
+.hero-video,
+.demo-embed {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100vw - 48px));
+  max-width: none;
+  aspect-ratio: 16 / 9;
+}
+
+.hero-video {
+  padding: 0;
+}
+
+.hero-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-bg);
+}
+
+.video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.hero-video:hover .video-toggle,
+.video-toggle:focus-visible,
+.video-toggle.is-paused {
+  opacity: 1;
+}
+
+.video-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.video-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.video-toggle .icon-play,
+.video-toggle.is-paused .icon-pause {
+  display: none;
+}
+
+.video-toggle.is-paused .icon-play {
+  display: block;
+}
+
+/* With reduced motion the video waits on its poster, so make the play
+   button the obvious way in. */
+@media (prefers-reduced-motion: reduce) {
+  .video-toggle.is-paused {
+    right: 50%;
+    bottom: 50%;
+    width: 64px;
+    height: 64px;
+    transform: translate(50%, 50%);
+  }
+  .video-toggle.is-paused svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Clears the sticky header when "Try a live demo" scrolls here. */
+#demos {
+  scroll-margin-top: 64px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Homepage demo embed ---------- */
+
+.demo-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.demo-embed-link {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+}
+
+/* At 16:9 a phone-width demo would be too short to use. */
+@media (max-width: 860px) {
+  .hero-video,
+  .demo-embed {
+    width: calc(100vw - 32px);
+  }
+  .demo-embed {
+    aspect-ratio: auto;
+    height: 560px;
+  }
+}
+
 /* ---------- App UI replica pieces (crumb bar, tabs, diff, threads) ---------- */
 
 .crumb-bar {

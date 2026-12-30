@@ -52,7 +52,7 @@ await build({
     rollupOptions: { output: { entryFileNames: "render.mjs" } },
   },
 });
-const { renderDemoPage, renderDemoSection, demoSlugs } = await import(
+const { renderDemoPage, renderDemoEmbed, renderDemoSection, demoSlugs } = await import(
   pathToFileURL(join(ssrOut, "render.mjs")).href
 );
 
@@ -62,6 +62,14 @@ for (const slug of demoSlugs) {
   await writeFile(join(out, "index.html"), renderDemoPage(slug, assets));
   await cp(join(root, "demos", slug, "walkthrough.json"), join(out, "walkthrough.json"));
 }
+
+// The demo the homepage shows in place, in an iframe.
+const homepageDemo = "hono-5556";
+await mkdir(join(dist, "demos", homepageDemo, "embed"), { recursive: true });
+await writeFile(
+  join(dist, "demos", homepageDemo, "embed", "index.html"),
+  renderDemoEmbed(homepageDemo, assets),
+);
 
 // 3. Static pages and assets.
 for (const page of ["features.html", "getting-started.html", "install.sh"]) {
