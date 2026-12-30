@@ -282,6 +282,53 @@
           }
         });
 
+        // The demo list shows a row and a half, fading out, until expanded.
+        var grid = document.getElementById("demo-cards");
+        var toggleWrap = document.querySelector(".demo-cards-toggle");
+        if (grid && toggleWrap) {
+          var button = toggleWrap.querySelector("button");
+          var label = button.querySelector(".label");
+          var showAll = label.textContent;
+          var collapsed = true;
+
+          function layout() {
+            var cards = Array.prototype.slice.call(grid.children);
+            cards.forEach(function (c) { c.inert = false; });
+            grid.style.maxHeight = "";
+            if (!collapsed) return;
+            var top = grid.getBoundingClientRect().top;
+            var firstTop = cards[0].getBoundingClientRect().top;
+            var second = cards.filter(function (c) {
+              return c.getBoundingClientRect().top > firstTop + 1;
+            })[0];
+            if (!second) return;
+            var r = second.getBoundingClientRect();
+            var limit = r.top - top + r.height / 2;
+            grid.style.maxHeight = limit + "px";
+            grid.style.setProperty("--fade-start", r.top - top - 8 + "px");
+            // Cards past the fade can't be seen, so keep them out of the tab order.
+            cards.forEach(function (c) {
+              c.inert = c.getBoundingClientRect().top - top >= limit;
+            });
+          }
+
+          function apply() {
+            grid.classList.toggle("is-collapsed", collapsed);
+            button.setAttribute("aria-expanded", String(!collapsed));
+            label.textContent = collapsed ? showAll : "Show fewer";
+            layout();
+          }
+
+          button.addEventListener("click", function () {
+            collapsed = !collapsed;
+            apply();
+            if (collapsed) toggleWrap.scrollIntoView({ block: "nearest" });
+          });
+          window.addEventListener("resize", layout);
+          toggleWrap.hidden = false;
+          apply();
+        }
+
         document.querySelectorAll('[data-track="live_demo"]').forEach(function (a) {
           a.addEventListener("click", function () {
             track("live_demo_clicked", { placement: "hero" });

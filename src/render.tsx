@@ -151,7 +151,7 @@ export function renderDemoSection(): string {
             TanStack Query or Hono, walked through by Descry.
           </p>
         </div>
-        <div className="demo-cards">
+        <div id="demo-cards" className="demo-cards">
           {DEMOS.map((demo) => (
             <a key={demo.slug} className="demo-card" href={`/demos/${demo.slug}/`}>
               <span className="demo-repo">
@@ -162,6 +162,16 @@ export function renderDemoSection(): string {
               <span className="demo-lang">{demo.language}</span>
             </a>
           ))}
+        </div>
+        {/* Shown by the homepage script, which collapses the list to a row
+            and a half. Without it, every card stays visible. */}
+        <div className="demo-cards-toggle" hidden>
+          <button type="button" aria-expanded="false" aria-controls="demo-cards">
+            <span className="label">Show more</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>,
