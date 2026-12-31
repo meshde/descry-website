@@ -11,6 +11,8 @@
 //   hero_video_played       the homepage hero video started (once per page load;
 //                           trigger is "autoplay" or "button")
 //   live_demo_clicked       the hero's "Try a live demo" button was clicked
+//   try_it_opened           the homepage demo window switched to "Try it"
+//                           (source is "tab" or "button")
 //
 // Install-script events (install_started, install_completed, install_failed)
 // are sent server-side by functions/api/install-event.js, not from here.

@@ -138,35 +138,34 @@ export function renderDemoEmbed(slug: string, assets: ClientAssets): string {
   return `<!doctype html>\n${renderToStaticMarkup(<DemoEmbed demo={demo} assets={assets} />)}\n`;
 }
 
-/** The homepage section that lists every demo. */
+/** The homepage section that lists every demo, as a pull request list. */
 export function renderDemoSection(): string {
   return renderToStaticMarkup(
-    <section data-section="demos">
+    <section className="home-section" data-section="demos">
       <div className="wrap">
-        <div className="section-head">
-          <div className="kicker">More demos</div>
-          <h2>Try it on a project you know</h2>
-          <p>
-            Every one is a real merged pull request from Flask, Deno, Axum,
-            TanStack Query or Hono, walked through by Descry.
-          </p>
-        </div>
-        <div id="demo-cards" className="demo-cards">
+        <h2>Try it on a project you know</h2>
+        <p className="home-sub">
+          Every one is a real merged pull request from Flask, Deno, Axum,
+          TanStack Query or Hono, walked through by Descry.
+        </p>
+        <ul id="demo-list" className="pr-list">
           {DEMOS.map((demo) => (
-            <a key={demo.slug} className="demo-card" href={`/demos/${demo.slug}/`}>
-              <span className="demo-repo">
-                {demo.repo} #{demo.prNumber}
-              </span>
-              <h3>{demo.title}</h3>
-              <p>{demo.summary}</p>
-              <span className="demo-lang">{demo.language}</span>
-            </a>
+            <li key={demo.slug}>
+              <a className="pr-row" href={`/demos/${demo.slug}/`}>
+                <span className="pr-title">{demo.title}</span>
+                <span className="pr-repo">
+                  {demo.repo} <span className="pr-num">#{demo.prNumber}</span>
+                </span>
+                <span className="pr-lang">{demo.language}</span>
+                <span className="pr-sum">{demo.summary}</span>
+              </a>
+            </li>
           ))}
-        </div>
-        {/* Shown by the homepage script, which collapses the list to a row
-            and a half. Without it, every card stays visible. */}
-        <div className="demo-cards-toggle" hidden>
-          <button type="button" aria-expanded="false" aria-controls="demo-cards">
+        </ul>
+        {/* Shown by the homepage script, which collapses the list to its
+            first rows. Without it, every pull request stays visible. */}
+        <div className="demo-more" hidden>
+          <button type="button" aria-expanded="false" aria-controls="demo-list">
             <span className="label">Show more</span>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M4 6l4 4 4-4" />

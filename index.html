@@ -10,6 +10,7 @@
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/home.css" />
     <script src="assets/analytics.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +19,7 @@
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="page-home">
     <header class="site">
       <div class="wrap bar">
         <a class="brand" href="index.html">
@@ -39,101 +40,104 @@
       </div>
     </header>
 
-    <main>
-      <section class="hero no-border" data-section="hero">
+    <main class="home">
+      <section class="home-hero" data-section="hero">
         <div class="wrap">
           <a
-            class="eyebrow eyebrow-stat"
+            class="home-stat"
             href="https://www.businesswire.com/news/home/20261123770813/en/CodeRabbit-Survey-Finds-AI-Is-Producing-Code-Faster-Than-Humans-Can-Validate-It"
             target="_blank"
             rel="noopener"
-            >7 in 10 engineers approve AI-generated code they don&rsquo;t
-            fully understand <span class="eyebrow-source">&mdash; LeadDev and CodeRabbit, 2026</span></a
+            >7 in 10 engineers approve AI-generated code they don&rsquo;t fully
+            understand, says a 2026 LeadDev and CodeRabbit survey.</a
           >
-          <h1>Take back control of your code<br />from the machines</h1>
-          <p class="lead">
+          <h1>Take back control of your code <br />from the machines</h1>
+          <p class="home-lead">
             AI ships code at lightning speed. Understanding still moves at human
             speed. Descry pulls out the core of every change and groups it with
             the code it touches, so you see each piece in context and none of
             the noise.
           </p>
-          <div class="cta-row">
+          <div class="home-actions">
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
-            <a class="btn btn-ghost" href="#homepage-demo" data-track="live_demo">Try a live demo</a>
-            <a class="btn btn-ghost" href="features.html">See features</a>
+            <a class="btn btn-ghost" href="/demos/hono-5556/" data-track="live_demo">Try a live demo</a>
+            <a class="home-link" href="features.html">See features</a>
           </div>
+        </div>
 
-          <figure class="mockup hero-video">
-            <video
-              id="hero-video"
-              src="assets/descry-hero.mp4"
-              poster="assets/descry-hero-poster.jpg"
-              width="1920"
-              height="1080"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label="Descry product video"
-              aria-describedby="hero-video-desc"
-            ></video>
-            <script>
-              // With reduced motion the video waits on its poster for the play
-              // button. This runs as soon as the video is parsed, before it
-              // can start. It swaps in a copy without autoplay rather than
-              // pausing it, because Safari shows its native controls on an
-              // autoplay video that stays paused.
-              if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                var v = document.getElementById("hero-video");
-                var still = v.cloneNode(false);
-                still.removeAttribute("autoplay");
-                v.replaceWith(still);
-              }
-            </script>
-            <button class="video-toggle" type="button" aria-label="Pause video" aria-controls="hero-video">
-              <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1" /><rect x="9" y="3" width="3" height="10" rx="1" /></svg>
-              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" /></svg>
-            </button>
-            <figcaption id="hero-video-desc" class="visually-hidden">
-              A 25-second silent video. Code scrolls past while the text reads
-              &ldquo;AI ships code at lightning speed. Understanding moves at
-              human speed.&rdquo; Descry then splits a code change into named
-              flows, shows a chain diagram of how the pieces connect, and
-              opens a conversation on a single line of code. The reviewer
-              disagrees with the change, Descry agrees and proposes a review
-              comment, and the reviewer adds it with one click. It ends on the
-              Descry logo, descryhq.com and the install command.
-            </figcaption>
-          </figure>
-
-          <div id="homepage-demo" class="section-head" style="margin: 72px auto 32px" data-section="homepage_demo">
-            <div class="kicker">Live demo</div>
-            <h2>Click around a real PR</h2>
-            <p>
-              A merged pull request from Hono, walked through by Descry. It
-              runs right here, with nothing to install.
-            </p>
+        <div class="stage" id="stage" data-section="homepage_demo">
+          <div class="stage-bar">
+            <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="stage-tabs" role="tablist" aria-label="Descry demo">
+              <button type="button" role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="true">Watch</button>
+              <button type="button" role="tab" id="tab-try" aria-controls="panel-try" aria-selected="false" tabindex="-1">Try it</button>
+            </div>
+            <div class="stage-meta">
+              <p class="stage-pr">
+                <a href="https://github.com/honojs/hono/pull/5556" target="_blank" rel="noopener">honojs/hono #5556</a>
+                <span class="stage-pr-title">fix(reg-exp-router): correct wildcard middleware coverage</span>
+              </p>
+              <a class="stage-open" href="/demos/hono-5556/">Open full page</a>
+            </div>
           </div>
-
-          <div class="mockup demo-embed">
-            <iframe
-              src="/demos/hono-5556/embed/"
-              title="Live Descry walkthrough of Hono pull request 5556"
-              loading="lazy"
-            ></iframe>
+          <div class="stage-body">
+            <div class="stage-panel" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch">
+              <video
+                id="hero-video"
+                src="assets/descry-hero.mp4"
+                poster="assets/descry-hero-poster.jpg"
+                width="1920"
+                height="1080"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Descry product video"
+                aria-describedby="hero-video-desc"
+              ></video>
+              <script>
+                // With reduced motion the video waits on its poster for the play
+                // button. This runs as soon as the video is parsed, before it
+                // can start. It swaps in a copy without autoplay rather than
+                // pausing it, because Safari shows its native controls on an
+                // autoplay video that stays paused.
+                if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  var v = document.getElementById("hero-video");
+                  var still = v.cloneNode(false);
+                  still.removeAttribute("autoplay");
+                  v.replaceWith(still);
+                }
+              </script>
+              <button class="video-toggle" type="button" aria-label="Pause video" aria-controls="hero-video">
+                <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1" /><rect x="9" y="3" width="3" height="10" rx="1" /></svg>
+                <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" /></svg>
+              </button>
+              <p id="hero-video-desc" class="visually-hidden">
+                A 25-second silent video. Code scrolls past while the text reads
+                &ldquo;AI ships code at lightning speed. Understanding moves at
+                human speed.&rdquo; Descry then splits a code change into named
+                flows, shows a chain diagram of how the pieces connect, and
+                opens a conversation on a single line of code. The reviewer
+                disagrees with the change, Descry agrees and proposes a review
+                comment, and the reviewer adds it with one click. It ends on the
+                Descry logo, descryhq.com and the install command.
+              </p>
+            </div>
+            <div class="stage-panel" id="panel-try" role="tabpanel" aria-labelledby="tab-try" hidden>
+              <p class="stage-note">
+                A merged pull request from Hono, walked through by Descry. Click
+                around as you would in the app.
+              </p>
+            </div>
           </div>
-          <p class="demo-embed-link">
-            <a href="/demos/hono-5556/">Open it full screen &rarr;</a>
-          </p>
         </div>
       </section>
 
-      <section data-section="why_descry">
+      <section class="home-section" data-section="why_descry">
         <div class="wrap">
-          <div class="section-head">
-            <div class="kicker">Why Descry</div>
-            <h2>AI review catches the bugs. Not the bad decision behind them.</h2>
+          <h2>AI review catches the bugs. Not the bad decision behind them.</h2>
+          <div class="home-prose">
             <p>
               Teams let AI review the code AI wrote, then rubber-stamp the rest.
               Every merge like that adds comprehension debt: working code that
@@ -145,89 +149,47 @@
             </p>
           </div>
 
-          <div class="why-grid">
-            <div class="card">
-              <div class="icon">⇶</div>
-              <h3>See what the change does</h3>
-              <p>Every change grouped into named flows, so you review behavior instead of files.</p>
-            </div>
-            <div class="card">
-              <div class="icon">{ }</div>
-              <h3>More than an LLM summary</h3>
-              <p>Your agent groups and explains the change. The call chains are traced from your code, and every explanation sits next to the real diff, so you can check it.</p>
-            </div>
-            <div class="card">
-              <div class="icon">◎</div>
-              <h3>See how it connects</h3>
-              <p>The real call chain behind each flow, so you can tell whether the design holds up.</p>
-            </div>
-            <div class="card">
-              <div class="icon">⌁</div>
-              <h3>Your agent explains its own work</h3>
-              <p>Claude Code and Codex hand you a walkthrough of what they just built.</p>
-            </div>
-            <div class="card">
-              <div class="icon">✎</div>
-              <h3>Send fixes to the right place</h3>
-              <p>Comment on the lines that need rethinking. Your agent picks it up, or it goes back to the PR author.</p>
-            </div>
-            <div class="card">
-              <div class="icon">✦</div>
-              <h3>Like getting the author on a call</h3>
-              <p>Ask about any line, step or whole flow, and get answers grounded in the actual code.</p>
-            </div>
-          </div>
+          <h3 class="home-list-head">In every review</h3>
+          <ul class="home-list">
+            <li>The change is split into named flows, so you review what it does instead of file by file.</li>
+            <li>Each flow shows the real call chain, traced from your code, next to the actual diff.</li>
+            <li>Ask about any line, step or flow, and get answers grounded in the code.</li>
+            <li>Comments go to your coding agent to act on, or back to the PR author.</li>
+          </ul>
         </div>
       </section>
 
       <!-- demos -->
 
-      <section data-section="faq">
+      <section class="home-section" data-section="faq">
         <div class="wrap">
-          <div class="section-head">
-            <div class="kicker">FAQ</div>
-            <h2>Before you install</h2>
-          </div>
-          <dl class="faq">
-            <div class="faq-item">
-              <dt>Where does my code go?</dt>
-              <dd>Your code stays between you and your coding agent. Descry never sends it to our servers.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Is it free?</dt>
-              <dd>Yes. Descry is free to use. You pay for your own coding agent as usual.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Do I need an API key?</dt>
-              <dd>No. Descry works through your agent's own session.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Which agents does it work with?</dt>
-              <dd>Claude Code, Codex and other MCP-capable agents.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Which languages does it support?</dt>
-              <dd>TypeScript, JavaScript, Python, Go, Rust, Java, Kotlin, Scala, C, C++, C#, Ruby, PHP, Swift and Lua, with more coming soon.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Which platforms does it run on?</dt>
-              <dd>macOS with Apple Silicon today. Support for more platforms is coming soon.</dd>
-            </div>
+          <h2>Before you install</h2>
+          <dl class="home-faq">
+            <dt>Where does my code go?</dt>
+            <dd>Your code stays between you and your coding agent. Descry never sends it to our servers.</dd>
+            <dt>Is it free?</dt>
+            <dd>Yes. Descry is free to use. You pay for your own coding agent as usual.</dd>
+            <dt>Do I need an API key?</dt>
+            <dd>No. Descry works through your agent's own session.</dd>
+            <dt>Which agents does it work with?</dt>
+            <dd>Claude Code, Codex and other MCP-capable agents.</dd>
+            <dt>Which languages does it support?</dt>
+            <dd>TypeScript, JavaScript, Python, Go, Rust, Java, Kotlin, Scala, C, C++, C#, Ruby, PHP, Swift and Lua, with more coming soon.</dd>
+            <dt>Which platforms does it run on?</dt>
+            <dd>macOS with Apple Silicon today. Support for more platforms is coming soon.</dd>
           </dl>
         </div>
       </section>
 
-      <section>
+      <section class="home-section home-close" data-section="closing_cta">
         <div class="wrap">
-          <div class="cta-band" data-section="closing_cta">
-            <h2>Know what your team is merging, without reading every line</h2>
-            <p>
-              Reviews go faster when you're not piecing together what a change
-              is meant to do. Free, and it runs locally on your Mac.
-              Support for more platforms is coming soon.
-            </p>
-            <a class="btn btn-accent" href="getting-started.html">Get started</a>
-          </div>
+          <h2>Know what your team is merging, without reading every line</h2>
+          <p>
+            Reviews go faster when you're not piecing together what a change
+            is meant to do. Free, and it runs locally on your Mac.
+            Support for more platforms is coming soon.
+          </p>
+          <a class="btn btn-accent" href="getting-started.html">Get started</a>
         </div>
       </section>
     </main>
@@ -250,90 +212,145 @@
 
     <script>
       (function () {
-        var video = document.getElementById("hero-video");
-        var toggle = document.querySelector(".hero-video .video-toggle");
         var track = function (event, props) {
           if (window.descryTrack) window.descryTrack(event, props);
         };
 
-        function sync() {
+        // ---- Video ----
+        var video = document.getElementById("hero-video");
+        var toggle = document.querySelector(".video-toggle");
+        // Set when the visitor pauses it, so switching tabs doesn't restart it.
+        var userPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function syncToggle() {
           var playing = !video.paused;
           toggle.classList.toggle("is-paused", !playing);
           toggle.setAttribute("aria-label", playing ? "Pause video" : "Play video");
         }
-        video.addEventListener("play", sync);
-        video.addEventListener("pause", sync);
-        sync();
+        video.addEventListener("play", syncToggle);
+        video.addEventListener("pause", syncToggle);
+        syncToggle();
 
         var played = false;
-        var userStarted = false;
+        var buttonStarted = false;
         video.addEventListener("playing", function () {
           if (played) return;
           played = true;
-          track("hero_video_played", { trigger: userStarted ? "button" : "autoplay" });
+          track("hero_video_played", { trigger: buttonStarted ? "button" : "autoplay" });
         });
 
         toggle.addEventListener("click", function () {
           if (video.paused) {
-            userStarted = true;
+            buttonStarted = true;
+            userPaused = false;
             video.play();
           } else {
+            userPaused = true;
             video.pause();
           }
         });
 
-        // The demo list shows a row and a half, fading out, until expanded.
-        var grid = document.getElementById("demo-cards");
-        var toggleWrap = document.querySelector(".demo-cards-toggle");
-        if (grid && toggleWrap) {
-          var button = toggleWrap.querySelector("button");
+        // ---- Watch / Try it tabs ----
+        var stage = document.getElementById("stage");
+        var tabs = [document.getElementById("tab-watch"), document.getElementById("tab-try")];
+        var tryPanel = document.getElementById("panel-try");
+        // The PR's name and "Open full page" are about the demo, so they only
+        // show with "Try it".
+        var demoMeta = stage.querySelector(".stage-meta");
+        demoMeta.hidden = true;
+        var iframeLoaded = false;
+
+        function loadDemo() {
+          if (iframeLoaded) return;
+          iframeLoaded = true;
+          var frame = document.createElement("iframe");
+          frame.src = "/demos/hono-5556/embed/";
+          frame.title = "Live Descry walkthrough of Hono pull request 5556";
+          tryPanel.appendChild(frame);
+        }
+
+        function select(tab, source) {
+          var isTry = tab.id === "tab-try";
+          if (tab.getAttribute("aria-selected") === "true") return;
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+          });
+          stage.classList.toggle("is-try", isTry);
+          demoMeta.hidden = !isTry;
+          if (isTry) {
+            loadDemo();
+            video.pause();
+            track("try_it_opened", { source: source });
+          } else if (!userPaused) {
+            video.play();
+          }
+        }
+
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function () {
+            select(tab, "tab");
+          });
+          tab.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            var next = tabs[(i + 1) % tabs.length];
+            next.focus();
+            select(next, "tab");
+          });
+        });
+
+        document.querySelectorAll('[data-track="live_demo"]').forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            track("live_demo_clicked", { placement: "hero" });
+            select(tabs[1], "button");
+            stage.scrollIntoView({ block: "start" });
+            tabs[1].focus({ preventScroll: true });
+          });
+        });
+
+        // ---- More demos: the first rows, fading out, until expanded ----
+        var list = document.getElementById("demo-list");
+        var moreWrap = document.querySelector(".demo-more");
+        if (list && moreWrap) {
+          var button = moreWrap.querySelector("button");
           var label = button.querySelector(".label");
-          var showAll = label.textContent;
           var collapsed = true;
+          var VISIBLE = 4;
 
           function layout() {
-            var cards = Array.prototype.slice.call(grid.children);
-            cards.forEach(function (c) { c.inert = false; });
-            grid.style.maxHeight = "";
-            if (!collapsed) return;
-            var top = grid.getBoundingClientRect().top;
-            var firstTop = cards[0].getBoundingClientRect().top;
-            var second = cards.filter(function (c) {
-              return c.getBoundingClientRect().top > firstTop + 1;
-            })[0];
-            if (!second) return;
-            var r = second.getBoundingClientRect();
-            var limit = r.top - top + r.height / 2;
-            grid.style.maxHeight = limit + "px";
-            grid.style.setProperty("--fade-start", r.top - top - 8 + "px");
-            // Cards past the fade can't be seen, so keep them out of the tab order.
-            cards.forEach(function (c) {
-              c.inert = c.getBoundingClientRect().top - top >= limit;
+            var rows = Array.prototype.slice.call(list.children);
+            rows.forEach(function (r) { r.inert = false; });
+            list.style.maxHeight = "";
+            if (!collapsed || rows.length <= VISIBLE) return;
+            var top = list.getBoundingClientRect().top;
+            var half = rows[VISIBLE].getBoundingClientRect();
+            var limit = half.top - top + half.height / 2;
+            list.style.maxHeight = limit + "px";
+            list.style.setProperty("--fade-start", half.top - top - 8 + "px");
+            rows.forEach(function (r, i) {
+              r.inert = i >= VISIBLE;
             });
           }
 
           function apply() {
-            grid.classList.toggle("is-collapsed", collapsed);
+            list.classList.toggle("is-collapsed", collapsed);
             button.setAttribute("aria-expanded", String(!collapsed));
-            label.textContent = collapsed ? showAll : "Show fewer";
+            label.textContent = collapsed ? "Show more" : "Show fewer";
             layout();
           }
 
           button.addEventListener("click", function () {
             collapsed = !collapsed;
             apply();
-            if (collapsed) toggleWrap.scrollIntoView({ block: "nearest" });
+            if (collapsed) moreWrap.scrollIntoView({ block: "nearest" });
           });
           window.addEventListener("resize", layout);
-          toggleWrap.hidden = false;
+          moreWrap.hidden = false;
           apply();
         }
-
-        document.querySelectorAll('[data-track="live_demo"]').forEach(function (a) {
-          a.addEventListener("click", function () {
-            track("live_demo_clicked", { placement: "hero" });
-          });
-        });
       })();
     </script>
   </body>
