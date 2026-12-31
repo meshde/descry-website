@@ -21,7 +21,7 @@
 (function () {
   // Public site key of the Turnstile widget. Local runs use Cloudflare's
   // always-pass test key, which pairs with its test secret in .dev.vars.
-  var TURNSTILE_SITE_KEY = "REPLACE_ME";
+  var TURNSTILE_SITE_KEY = "0x4AAAAAAHLFmr0ZG-BS4Pr5";
   var TURNSTILE_TEST_KEY = "1x00000000000000000000AA";
   var isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var siteKey = isLocal ? TURNSTILE_TEST_KEY : TURNSTILE_SITE_KEY;
