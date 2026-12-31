@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   DescryProvider,
@@ -14,8 +14,14 @@ const TOUR_ALWAYS_SEEN = {
   set: async () => {},
 };
 
-/** The live walkthrough for one demo. Location history lives in memory, so
- * the walkthrough's own Back control works without touching the URL. */
+/**
+ * The live walkthrough for one demo. Each move is also a browser history
+ * entry, so the browser's Back button or a phone's back gesture steps back
+ * through the walkthrough. The URL itself doesn't change.
+ *
+ * It starts on the flow list, which only the narrow layout shows. The full
+ * layout opens the first flow, as before.
+ */
 export function DemoApp({
   slug,
   bundleUrl,
@@ -37,14 +43,30 @@ export function DemoApp({
   );
   const [store] = useState(() => createDemoStore(bundleUrl, questions));
   const [history, setHistory] = useState<WalkthroughLocation[]>([
-    { flow: 0, step: 0, view: "overview" },
+    { flow: 0, step: 0, view: "overview", list: true },
   ]);
   const location = history[history.length - 1];
-  const navigate = useCallback(
-    (next: WalkthroughLocation) => setHistory((h) => [...h, next]),
-    [],
-  );
-  const back = useCallback(() => setHistory((h) => h.slice(0, -1)), []);
+
+  // How deep the browser's history entry for the current location is.
+  const depth = useRef(0);
+  useEffect(() => {
+    depth.current = history.length - 1;
+  }, [history]);
+  useEffect(() => {
+    window.history.replaceState({ ...window.history.state, descryDepth: 0 }, "");
+    const onPopState = (e: PopStateEvent) => {
+      const to = typeof e.state?.descryDepth === "number" ? e.state.descryDepth : 0;
+      setHistory((h) => h.slice(0, to + 1));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+  const navigate = useCallback((next: WalkthroughLocation) => {
+    setHistory((h) => [...h, next]);
+    window.history.pushState({ descryDepth: depth.current + 1 }, "");
+  }, []);
+  // Goes through the browser, so its history and ours stay in step.
+  const back = useCallback(() => window.history.back(), []);
   const canGoBack = history.length > 1;
 
   const backend = useMemo(() => {
@@ -63,6 +85,7 @@ export function DemoApp({
       <DescryProvider backend={backend} slots={slots}>
         <ReviewWalkthrough
           review={{ id: slug, pr_number: null, base_branch: baseBranch }}
+          adaptive
         />
       </DescryProvider>
     </QueryClientProvider>

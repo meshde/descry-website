@@ -58,3 +58,20 @@
   background: var(--color-accent);
   vertical-align: middle;
 }
+
+/* Phones keep the demo's name and credit, and give the rest of the screen
+   to the walkthrough. */
+@media (max-width: 640px) {
+  .demo-intro {
+    padding: 8px 16px;
+  }
+  .demo-intro h1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .demo-intro-more {
+    display: none;
+  }
+}

@@ -64,8 +64,12 @@ function DemoPage({ demo, assets }: { demo: Demo; assets: ClientAssets }) {
               <a href={prUrl(demo)} target="_blank" rel="noopener">
                 {demo.repo} #{demo.prNumber}
               </a>{" "}
-              · Code from {demo.repo}, {demo.license} license. This is a live
-              Descry walkthrough: click around as you would in the app.
+              · Code from {demo.repo}, {demo.license} license.
+              <span className="demo-intro-more">
+                {" "}
+                This is a live Descry walkthrough: click around as you would in
+                the app.
+              </span>
             </span>
           </div>
           <div
