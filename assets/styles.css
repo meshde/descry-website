@@ -1206,7 +1206,12 @@ footer.site .bar {
 
 footer.site .links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+footer.site .links a {
+  white-space: nowrap;
 }
 
 footer.site a {

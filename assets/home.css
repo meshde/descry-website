@@ -4,9 +4,12 @@
  * left-aligned text. Type scale: 56 / 36 / 22 / 17 / 15 / 13px.
  */
 
-/* About 70 characters a line at 17px. */
+/* About 70 characters a line at 17px. Three levels of text: lead text
+   near-white, supporting text grey, small metadata a dimmer grey that
+   still reads at 4.5:1 or better on every surface here. */
 .home {
   --measure: 34em;
+  --color-meta: #808994;
 }
 
 /* The homepage's column matches the demo window, so the header, text and
@@ -47,23 +50,14 @@
 /* ---------- Hero ---------- */
 
 .home-hero {
-  padding: 88px 0 104px;
-  border-top: none;
+  padding: 88px 0 72px;
 }
 
 .home-stat {
   display: inline-block;
   max-width: var(--measure);
   font-size: 15px;
-  color: var(--color-text-muted);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 4px;
-}
-
-.home-stat:hover {
-  color: var(--color-text);
-  text-decoration-color: var(--color-text-muted);
+  color: var(--color-accent);
 }
 
 .home-hero h1 {
@@ -79,7 +73,7 @@
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 .home-actions {
@@ -102,14 +96,7 @@
 .home-link {
   font-size: 14.5px;
   font-weight: 500;
-  color: var(--color-text-muted);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 4px;
-}
-
-.home-link:hover {
-  color: var(--color-text);
+  color: var(--color-accent);
 }
 
 /* ---------- The Watch / Try it window ---------- */
@@ -208,7 +195,7 @@
 }
 
 .stage-pr a {
-  color: var(--color-text);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
@@ -221,11 +208,7 @@
 .stage-open {
   flex-shrink: 0;
   font-size: 13px;
-  color: var(--color-text-muted);
-}
-
-.stage-open:hover {
-  color: var(--color-text);
+  color: var(--color-accent);
 }
 
 /* Both panels fill the same 16:9 box, reserved before anything loads. */
@@ -339,117 +322,110 @@
 
 /* ---------- Sections ---------- */
 
+/* Sections are set apart by space and, for Why Descry, a lighter surface.
+   No divider lines. */
+.home-hero,
 .home-section {
-  padding: 104px 0;
+  border-top: none;
 }
 
-.home-prose p,
+.home-section {
+  padding: 72px 0;
+}
+
 .home-sub {
   max-width: var(--measure);
-  margin: 0 0 14px;
+  margin: 0;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 /* ---------- Why Descry ---------- */
 
-.home .home-list-head {
-  margin-top: 48px;
+/* A pause between the demo and the demo grid: a lighter surface, one
+   column of lead text and more room above and below than other sections. */
+.home .home-why {
+  padding: 112px 0;
+  background: var(--color-surface);
 }
 
-.home-list {
-  max-width: var(--measure);
-  margin: 0;
-  padding-left: 20px;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--color-text-muted);
+.home-why .home-lead + .home-lead {
+  margin-top: 14px;
 }
 
-.home-list li + li {
-  margin-top: 8px;
+.home-why-more {
+  display: inline-block;
+  margin-top: 24px;
 }
 
-/* ---------- More demos: a pull request list ---------- */
+/* ---------- More demos: a grid of pull requests ---------- */
 
-.pr-list {
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
+}
+
+.pr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 18px;
   border: 1px solid var(--color-border);
   border-radius: 10px;
-  overflow: hidden;
-}
-
-.pr-list li + li {
-  border-top: 1px solid var(--color-border);
-}
-
-.pr-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 24px;
-  row-gap: 2px;
-  padding: 14px 18px;
   color: var(--color-text);
 }
 
-.pr-row:hover {
+.pr-card:hover {
   text-decoration: none;
+  border-color: var(--color-text-muted);
 }
 
-.pr-row:focus-visible {
-  outline-offset: -2px;
+.pr-card:focus-visible {
+  outline-offset: 2px;
 }
 
 .pr-repo {
-  grid-row: 1;
   font-size: 13px;
-  color: var(--color-text-muted);
-}
-
-.pr-num {
   font-variant-numeric: tabular-nums;
-}
-
-.pr-title {
-  grid-row: 2;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.pr-row:hover .pr-title {
   color: var(--color-accent);
 }
 
+.pr-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .pr-sum {
-  grid-row: 3;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   font-size: 14px;
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
 .pr-lang {
-  grid-column: 2;
-  grid-row: 1 / 4;
-  align-self: center;
+  margin-top: auto;
+  padding-top: 8px;
   font-size: 13px;
-  color: var(--color-text-muted);
+  color: var(--color-meta);
 }
 
 .pr-lang-logo {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: currentColor;
 }
 
-/* Collapsed to its first rows, fading out, until "Show more" is pressed. The
-   script sets where the fade starts. */
-.pr-list.is-collapsed {
+/* Collapsed to a row and a half, fading out, until "Show more" is pressed.
+   The script sets where the fade starts. */
+.pr-grid.is-collapsed {
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 var(--fade-start, 60%), transparent);
   mask-image: linear-gradient(to bottom, #000 var(--fade-start, 60%), transparent);
 }
@@ -532,7 +508,7 @@
   margin: 0 0 28px;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 .home-close .btn {
@@ -542,9 +518,15 @@
 
 /* ---------- Narrow screens ---------- */
 
+@media (max-width: 960px) {
+  .pr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
   .home-hero {
-    padding: 48px 0 72px;
+    padding: 48px 0;
   }
   .home-hero h1 {
     font-size: 36px;
@@ -611,17 +593,13 @@
   }
 
   .home-section {
+    padding: 48px 0;
+  }
+  .home .home-why {
     padding: 72px 0;
   }
-  .pr-row {
-    padding: 14px;
-  }
-  .pr-sum {
-    white-space: normal;
-  }
-  .pr-lang {
-    grid-row: 1;
-    align-self: start;
+  .pr-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .home-faq {
     grid-template-columns: minmax(0, 1fr);

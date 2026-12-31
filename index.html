@@ -60,7 +60,7 @@
           </p>
           <div class="home-actions">
             <a class="btn btn-accent" href="getting-started.html">Get started</a>
-            <a class="btn btn-ghost" href="/demos/hono-5556/" data-track="live_demo">Try a live demo</a>
+            <a class="btn btn-ghost" href="#stage" data-track="live_demo">Try a live demo</a>
             <a class="home-link" href="features.html">See features</a>
           </div>
         </div>
@@ -134,28 +134,19 @@
         </div>
       </section>
 
-      <section class="home-section" data-section="why_descry">
+      <section class="home-section home-why" data-section="why_descry">
         <div class="wrap">
           <h2>AI review catches the bugs. Not the bad decision behind them.</h2>
-          <div class="home-prose">
-            <p>
-              Teams let AI review the code AI wrote, then rubber-stamp the rest.
-              Every merge like that adds comprehension debt: working code that
-              nobody understands, until it breaks at 2 am.
-            </p>
-            <p>
-              You don't need to read every line to pay it down. You need to see
-              how the pieces fit together. That's what Descry shows you.
-            </p>
-          </div>
-
-          <h3 class="home-list-head">In every review</h3>
-          <ul class="home-list">
-            <li>The change is split into named flows, so you review what it does instead of file by file.</li>
-            <li>Each flow shows the real call chain, traced from your code, next to the actual diff.</li>
-            <li>Ask about any line, step or flow, and get answers grounded in the code.</li>
-            <li>Comments go to your coding agent to act on, or back to the PR author.</li>
-          </ul>
+          <p class="home-lead">
+            Teams let AI review the code AI wrote, then rubber-stamp the rest.
+            Every merge like that adds comprehension debt: working code that
+            nobody understands, until it breaks at 2 am.
+          </p>
+          <p class="home-lead">
+            You don't need to read every line to pay it down. You need to see
+            how the pieces fit together. That's what Descry shows you.
+          </p>
+          <a class="home-link home-why-more" href="features.html">See all features</a>
         </div>
       </section>
 
@@ -311,32 +302,37 @@
           });
         });
 
-        // ---- More demos: the first rows, fading out, until expanded ----
-        var list = document.getElementById("demo-list");
+        // ---- More demos: a row and a half, fading out, until expanded ----
+        var grid = document.getElementById("demo-list");
         var moreWrap = document.querySelector(".demo-more");
-        if (list && moreWrap) {
+        if (grid && moreWrap) {
           var button = moreWrap.querySelector("button");
           var label = button.querySelector(".label");
           var collapsed = true;
-          var VISIBLE = 4;
 
           function layout() {
-            var rows = Array.prototype.slice.call(list.children);
-            rows.forEach(function (r) { r.inert = false; });
-            list.style.maxHeight = "";
-            if (!collapsed || rows.length <= VISIBLE) return;
-            var top = list.getBoundingClientRect().top;
-            var half = rows[VISIBLE].getBoundingClientRect();
-            var limit = half.top - top + half.height / 2;
-            list.style.maxHeight = limit + "px";
-            list.style.setProperty("--fade-start", half.top - top - 8 + "px");
-            rows.forEach(function (r, i) {
-              r.inert = i >= VISIBLE;
+            var items = Array.prototype.slice.call(grid.children);
+            items.forEach(function (c) { c.inert = false; });
+            grid.style.maxHeight = "";
+            if (!collapsed) return;
+            var top = grid.getBoundingClientRect().top;
+            var firstTop = items[0].getBoundingClientRect().top;
+            var second = items.filter(function (c) {
+              return c.getBoundingClientRect().top > firstTop + 1;
+            })[0];
+            if (!second) return;
+            var r = second.getBoundingClientRect();
+            var limit = r.top - top + r.height / 2;
+            grid.style.maxHeight = limit + "px";
+            grid.style.setProperty("--fade-start", r.top - top - 8 + "px");
+            // Cards past the fade can't be seen, so keep them out of the tab order.
+            items.forEach(function (c) {
+              c.inert = c.getBoundingClientRect().top - top >= limit;
             });
           }
 
           function apply() {
-            list.classList.toggle("is-collapsed", collapsed);
+            grid.classList.toggle("is-collapsed", collapsed);
             button.setAttribute("aria-expanded", String(!collapsed));
             label.textContent = collapsed ? "Show more" : "Show fewer";
             layout();

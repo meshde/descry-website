@@ -156,7 +156,7 @@ function LanguageLogo({ language }: { language: string }) {
   );
 }
 
-/** The homepage section that lists every demo, as a pull request list. */
+/** The homepage section that lists every demo, as a grid of pull requests. */
 export function renderDemoSection(): string {
   return renderToStaticMarkup(
     <section className="home-section" data-section="demos">
@@ -166,24 +166,24 @@ export function renderDemoSection(): string {
           Every one is a real merged pull request from Flask, Deno, Axum,
           TanStack Query or Hono, walked through by Descry.
         </p>
-        <ul id="demo-list" className="pr-list">
+        <ul id="demo-list" className="pr-grid">
           {DEMOS.map((demo) => (
             <li key={demo.slug}>
-              <a className="pr-row" href={`/demos/${demo.slug}/`}>
-                <span className="pr-title">{demo.title}</span>
+              <a className="pr-card" href={`/demos/${demo.slug}/`}>
                 <span className="pr-repo">
-                  {demo.repo} <span className="pr-num">#{demo.prNumber}</span>
+                  {demo.repo} #{demo.prNumber}
                 </span>
+                <span className="pr-title">{demo.title}</span>
+                <span className="pr-sum">{demo.summary}</span>
                 <span className="pr-lang">
                   <LanguageLogo language={demo.language} />
                 </span>
-                <span className="pr-sum">{demo.summary}</span>
               </a>
             </li>
           ))}
         </ul>
-        {/* Shown by the homepage script, which collapses the list to its
-            first rows. Without it, every pull request stays visible. */}
+        {/* Shown by the homepage script, which collapses the grid to a row
+            and a half. Without it, every pull request stays visible. */}
         <div className="demo-more" hidden>
           <button type="button" aria-expanded="false" aria-controls="demo-list">
             <span className="label">Show more</span>
