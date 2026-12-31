@@ -615,3 +615,26 @@
     min-height: 44px;
   }
 }
+
+/* ---------- Try it on your own PR ---------- */
+
+.home-own-pr-form {
+  margin-top: 28px;
+}
+
+.home-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+@media (max-width: 640px) {
+  .home-close-actions {
+    display: grid;
+    justify-items: center;
+  }
+  .home-close-actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,275 @@
+/* The request form (assets/request-form.js): inline on the homepage, and in
+   the waitlist dialog. Flat like the rest of the site: borders, no shadows. */
+
+.rf {
+  display: grid;
+  gap: 18px;
+  max-width: 34em;
+}
+
+.rf[hidden] {
+  display: none;
+}
+
+.rf-field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rf-field > label,
+.rf-field > legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.rf-field > legend {
+  margin-bottom: 6px;
+}
+
+.rf input[type="email"],
+.rf input[type="url"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-input);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.rf input::placeholder {
+  color: #6b737c;
+}
+
+.rf input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.rf input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Windows / Linux / Both as one segmented row of choices. */
+.rf-choices {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-self: start;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.rf fieldset[aria-invalid="true"] .rf-choices {
+  border-color: var(--color-danger);
+}
+
+.rf-choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.rf-choice + .rf-choice {
+  border-left: 1px solid var(--color-border);
+}
+
+.rf-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rf-choice span {
+  display: block;
+  min-width: 96px;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+  background: var(--color-input);
+}
+
+.rf-choice:hover span {
+  color: var(--color-text);
+}
+
+.rf-choice input:checked + span {
+  background: var(--color-active-tint);
+  color: var(--color-text);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+
+.rf-choice input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.rf-error {
+  margin: 0;
+  font-size: 13.5px;
+  color: #ff7b80;
+}
+
+.rf-error:empty {
+  display: none;
+}
+
+/* Off-screen rather than display:none, which some bots skip. */
+.rf-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Turnstile only takes up room when it asks for a click. */
+.rf-turnstile:empty {
+  display: none;
+}
+
+.rf-actions .rf-submit {
+  min-height: 42px;
+  padding: 10px 20px;
+  font-size: 14.5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.rf-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.rf-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.rf-actions + .rf-note {
+  margin-top: -4px;
+}
+
+.rf-success {
+  max-width: 34em;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-success);
+  border-radius: var(--radius);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.rf-success:focus {
+  outline: none;
+}
+
+/* ---------- Waitlist dialog ---------- */
+
+.rf-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.rf-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.rf-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rf-dialog h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.rf-dialog-sub {
+  margin: 8px 0 22px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.rf-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -6px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.rf-close:hover {
+  background: var(--color-active-tint);
+  color: var(--color-text);
+}
+
+.rf-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.rf-dialog .rf-choices {
+  justify-self: stretch;
+}
+
+.rf-dialog .rf-choice span {
+  min-width: 0;
+}
+
+/* A link that opens the waitlist dialog. */
+.rf-open {
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .rf-choices {
+    justify-self: stretch;
+  }
+  .rf-choice span {
+    min-width: 0;
+    padding: 12px 8px;
+  }
+  .rf-actions .rf-submit {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .rf-dialog {
+    padding: 20px;
+  }
+}

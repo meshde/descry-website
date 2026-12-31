@@ -1,0 +1,13 @@
+# Only for the D1 commands (`wrangler d1 ...`). Pages ignores this file
+# because it has no pages_build_output_dir, so the Pages project's
+# dashboard settings stay in charge of bindings and variables.
+#
+# Local test server, with the same database:
+#   npm run build && npx wrangler pages dev dist --d1 DB=descry-requests
+name = "descry-website"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "descry-requests"
+database_id = "descry-requests" # replace with the id from `wrangler d1 create`
+migrations_dir = "migrations"

@@ -11,7 +11,9 @@
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="assets/styles.css" />
     <link rel="stylesheet" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/request-form.css" />
     <script src="assets/analytics.js"></script>
+    <script src="assets/request-form.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -155,6 +157,17 @@
 
       <!-- demos -->
 
+      <section class="home-section home-own-pr" data-section="own_pr">
+        <div class="wrap">
+          <h2>Try it on your own PR</h2>
+          <p class="home-sub">
+            Send a link to a pull request, and we'll send you back a Descry
+            walkthrough of it.
+          </p>
+          <div class="home-own-pr-form" data-request-form="pr_walkthrough" data-placement="own_pr"></div>
+        </div>
+      </section>
+
       <section class="home-section" data-section="faq">
         <div class="wrap">
           <h2>Before you install</h2>
@@ -170,7 +183,7 @@
             <dt>Which languages does it support?</dt>
             <dd>TypeScript, JavaScript, Python, Go, Rust, Java, Kotlin, Scala, C, C++, C#, Ruby, PHP, Swift and Lua, with more coming soon.</dd>
             <dt>Which platforms does it run on?</dt>
-            <dd>macOS with Apple Silicon today. Support for more platforms is coming soon.</dd>
+            <dd>macOS with Apple Silicon today. Support for more platforms is coming soon. <a class="rf-open" href="#notify" data-request-open="waitlist" data-placement="faq">Get notified for Windows or Linux</a></dd>
           </dl>
         </div>
       </section>
@@ -183,7 +196,10 @@
             is meant to do. Free, and it runs locally on your Mac.
             Support for more platforms is coming soon.
           </p>
-          <a class="btn btn-accent" href="getting-started.html">Get started</a>
+          <div class="home-close-actions">
+            <a class="btn btn-accent" href="getting-started.html">Get started</a>
+            <a class="home-link rf-open" href="#notify" data-request-open="waitlist" data-placement="closing_cta">Get notified for Windows or Linux</a>
+          </div>
         </div>
       </section>
     </main>
