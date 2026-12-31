@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { DEMOS, prUrl, type Demo } from "./demos";
+import { LANGUAGE_LOGOS } from "./language-logos";
 
 /** The script and stylesheets the build produced for the demo pages. */
 export type ClientAssets = { scripts: string[]; styles: string[] };
@@ -142,6 +143,19 @@ export function renderDemoEmbed(slug: string, assets: ClientAssets): string {
   return `<!doctype html>\n${renderToStaticMarkup(<DemoEmbed demo={demo} assets={assets} />)}\n`;
 }
 
+/** A language's logo, named for screen readers and on hover. A language
+ * without a logo shows its name instead. */
+function LanguageLogo({ language }: { language: string }) {
+  const path = LANGUAGE_LOGOS[language];
+  if (!path) return <>{language}</>;
+  return (
+    <svg className="pr-lang-logo" viewBox="0 0 24 24" role="img" aria-label={language}>
+      <title>{language}</title>
+      <path d={path} />
+    </svg>
+  );
+}
+
 /** The homepage section that lists every demo, as a pull request list. */
 export function renderDemoSection(): string {
   return renderToStaticMarkup(
@@ -160,7 +174,9 @@ export function renderDemoSection(): string {
                 <span className="pr-repo">
                   {demo.repo} <span className="pr-num">#{demo.prNumber}</span>
                 </span>
-                <span className="pr-lang">{demo.language}</span>
+                <span className="pr-lang">
+                  <LanguageLogo language={demo.language} />
+                </span>
                 <span className="pr-sum">{demo.summary}</span>
               </a>
             </li>

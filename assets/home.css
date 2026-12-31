@@ -440,6 +440,13 @@
   color: var(--color-text-muted);
 }
 
+.pr-lang-logo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
 /* Collapsed to its first rows, fading out, until "Show more" is pressed. The
    script sets where the fade starts. */
 .pr-list.is-collapsed {
